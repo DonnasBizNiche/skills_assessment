@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBN SEO Skills Assessment</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('YOUR_EMAILJS_PUBLIC_KEY');</script>
+<style>
+  :root {
+    --red: #EB1C24;
+    --charcoal: #111111;
+    --gray: #515151;
+    --light: #f5f5f5;
+    --border: #e0e0e0;
+    --correct: #1a8a3f;
+    --wrong: #c0392b;
+    --warning: #d68910;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: var(--light); color: var(--charcoal); min-height: 100vh; }
+  
+  /* HEADER */
+  header { background: var(--charcoal); padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+  header .logo { color: var(--red); font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  header .title { color: #fff; font-size: 15px; }
+  
+  /* SCREENS */
+  .screen { display: none; max-width: 760px; margin: 40px auto; padding: 0 20px 60px; }
+  .screen.active { display: block; }
+  
+  /* CARD */
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 32px; margin-bottom: 24px; }
+  
+  h1 { font-size: 26px; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+  h2 { font-size: 20px; font-weight: 700; color: var(--charcoal); margin-bottom: 16px; }
+  p { color: var(--gray); line-height: 1.6; margin-bottom: 12px; }
+  
+  /* BUTTONS */
+  .btn { display: inline-block; padding: 12px 28px; border-radius: 6px; font-family: Arial, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: #c01019; }
+  .btn-secondary { background: #fff; color: var(--charcoal); border: 2px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--charcoal); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  /* FORM */
+  .form-group { margin-bottom: 20px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--charcoal); }
+  input[type="text"], input[type="email"] {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px;
+    font-family: Arial, sans-serif; font-size: 15px; color: var(--charcoal);
+  }
+  input:focus { outline: none; border-color: var(--red); }
+  
+  /* PROGRESS */
+  .progress-bar-wrap { background: var(--border); border-radius: 99px; height: 8px; margin-bottom: 8px; }
+  .progress-bar-fill { background: var(--red); height: 8px; border-radius: 99px; transition: width 0.3s; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--gray); }
+  
+  /* QUESTION */
+  .question-section { margin-bottom: 24px; }
+  .level-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-no_experience { background: #e8f4f8; color: #2471a3; }
+  .badge-beginner      { background: #e9f7ef; color: #1a8a3f; }
+  .badge-intermediate  { background: #fef9e7; color: #d68910; }
+  .badge-advanced      { background: #fdf2e9; color: #ca6f1e; }
+  .badge-expert        { background: #f9ebea; color: #c0392b; }
+  
+  .question-num { font-size: 13px; color: var(--gray); margin-bottom: 8px; }
+  .question-text { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 24px; color: var(--charcoal); }
+  .skill-tag { font-size: 12px; color: var(--gray); margin-bottom: 16px; }
+  
+  /* OPTIONS */
+  .options { list-style: none; }
+  .options li { margin-bottom: 12px; }
+  .option-btn {
+    width: 100%; text-align: left; padding: 13px 16px; border: 2px solid var(--border);
+    border-radius: 7px; background: #fff; font-family: Arial, sans-serif; font-size: 15px;
+    color: var(--charcoal); cursor: pointer; transition: all 0.15s; line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--red); background: #fff5f5; }
+  .option-btn.selected { border-color: var(--charcoal); background: #f8f8f8; font-weight: 600; }
+  .option-btn.correct  { border-color: var(--correct); background: #eafaf1; color: var(--correct); }
+  .option-btn.wrong    { border-color: var(--wrong); background: #fdedec; color: var(--wrong); }
+  .option-btn:disabled { cursor: default; }
+  
+  /* EXPLANATION */
+  .explanation { margin-top: 16px; padding: 14px 16px; background: #f8f9fa; border-left: 4px solid var(--charcoal); border-radius: 0 6px 6px 0; font-size: 14px; color: var(--gray); line-height: 1.6; display: none; }
+  .explanation.show { display: block; }
+  
+  /* TIMER */
+  .timer { font-size: 14px; color: var(--gray); font-weight: 600; }
+  .timer.warning { color: var(--warning); }
+  
+  /* RESULTS */
+  .score-big { font-size: 64px; font-weight: 700; color: var(--red); line-height: 1; margin-bottom: 4px; }
+  .score-label { font-size: 18px; color: var(--gray); margin-bottom: 24px; }
+  .level-result { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .level-desc { color: var(--gray); margin-bottom: 24px; }
+  
+  .breakdown-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .breakdown-table th { text-align: left; padding: 8px 12px; font-weight: 700; border-bottom: 2px solid var(--border); color: var(--charcoal); }
+  .breakdown-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--gray); }
+  .breakdown-table tr:last-child td { border-bottom: none; }
+  .pct-cell { font-weight: 700; }
+  .pct-high   { color: var(--correct); }
+  .pct-mid    { color: var(--warning); }
+  .pct-low    { color: var(--wrong); }
+  
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+  
+  .nav-row { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-top: 20px; }
+  
+  .skip-count { font-size: 13px; color: var(--gray); }
+  
+  /* INTRO BULLETS */
+  .intro-list { list-style: none; margin: 16px 0 24px; }
+  .intro-list li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 15px; color: var(--gray); line-height: 1.5; }
+  .intro-list li::before { content: '→'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+  
+  .level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 24px; }
+  .level-tile { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+  .level-tile strong { display: block; font-size: 14px; color: var(--charcoal); margin-bottom: 3px; }
+  .level-tile span { font-size: 13px; color: var(--gray); }
+
+  /* TRAINING RECOMMENDATIONS */
+  .rec-area { margin-bottom: 20px; }
+  .rec-area-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .rec-area-name { font-size: 15px; font-weight: 700; color: var(--charcoal); }
+  .rec-score-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .rec-score-badge.low  { background: #fee2e2; color: var(--wrong); }
+  .rec-score-badge.mid  { background: #fef3c7; color: var(--warning); }
+  .rec-resource { display: flex; align-items: flex-start; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--gray); }
+  .rec-resource:last-child { border-bottom: none; }
+  .rec-type { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: var(--light); color: var(--gray); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+  .rec-resource a { color: var(--charcoal); font-weight: 600; text-decoration: none; }
+  .rec-resource a:hover { color: var(--red); text-decoration: underline; }
+  .rec-author { color: var(--gray); font-size: 12px; margin-top: 2px; }
+  .email-status { font-size: 13px; margin-top: 12px; color: var(--gray); }
+  .email-status.sent { color: var(--correct); }
+  .email-status.failed { color: var(--wrong); }
+
+  @media (max-width: 600px) {
+    .level-grid { grid-template-columns: 1fr; }
+    header { padding: 14px 20px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MBN</div>
+  <div class="title">SEO Skills Assessment</div>
+</header>
+
+<!-- SCREEN 1: INTRO -->
+<div class="screen active" id="screen-intro">
+  <div class="card">
+    <h1>SEO Skills Assessment</h1>
+    <p>This assessment evaluates SEO knowledge across five skill levels. Results are used to tailor training, identify gaps, and build the right development plan for each team member.</p>
+
+    <ul class="intro-list">
+      <li>40 questions covering technical SEO, content strategy, link building, analytics, and more</li>
+      <li>Questions progress from foundational awareness through expert-level concepts</li>
+      <li>No time limit — take the time you need, estimated 25-35 minutes</li>
+      <li>Each answer includes a brief explanation so you learn as you go</li>
+    </ul>
+
+    <div class="level-grid">
+      <div class="level-tile"><strong>No Experience</strong><span>Score below 50%</span></div>
+      <div class="level-tile"><strong>Beginner</strong><span>Score 50–64%</span></div>
+      <div class="level-tile"><strong>Intermediate</strong><span>Score 65–79%</span></div>
+      <div class="level-tile"><strong>Advanced</strong><span>Score 80–89%</span></div>
+      <div class="level-tile"><strong>Expert</strong><span>Score 90–100%</span></div>
+    </div>
+
+    <h2>Tell us who's taking this</h2>
+    <div class="form-group">
+      <label for="name-input">Full Name *</label>
+      <input type="text" id="name-input" placeholder="Your name" required>
+    </div>
+    <div class="form-group">
+      <label for="email-input">Email (optional)</label>
+      <input type="email" id="email-input" placeholder="you@example.com">
+    </div>
+    <button class="btn btn-primary" onclick="startAssessment()" id="start-btn">Start Assessment</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: QUESTION -->
+<div class="screen" id="screen-question">
+  <div class="card">
+    <!-- Progress -->
+    <div style="margin-bottom: 24px;">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-meta">
+        <span id="progress-text">Question 1 of 40</span>
+        <span class="timer" id="timer">0:00</span>
+      </div>
+    </div>
+
+    <!-- Level badge -->
+    <div id="level-badge" class="level-badge"></div>
+    <div class="skill-tag" id="skill-tag"></div>
+    <div class="question-num" id="question-num"></div>
+    <div class="question-text" id="question-text"></div>
+
+    <ul class="options" id="options-list"></ul>
+    <div class="explanation" id="explanation"></div>
+
+    <div class="nav-row">
+      <span class="skip-count" id="skip-info"></span>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-secondary" id="skip-btn" onclick="skipQuestion()">Skip</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="card">
+    <p style="font-size:13px; color:var(--gray); margin-bottom:4px;" id="result-name-label"></p>
+    <div class="score-big" id="result-score"></div>
+    <div class="score-label" id="result-score-label"></div>
+    <div class="level-result" id="result-level"></div>
+    <div class="level-desc" id="result-desc"></div>
+    <div class="divider"></div>
+
+    <h2>Performance by Skill Area</h2>
+    <table class="breakdown-table" id="breakdown-table">
+      <thead><tr><th>Skill Area</th><th>Result</th><th>Score</th></tr></thead>
+      <tbody id="breakdown-body"></tbody>
+    </table>
+
+    <div class="divider"></div>
+    <h2>Answer Review</h2>
+    <div id="review-list"></div>
+
+    <div class="divider"></div>
+    <h2>Recommended Training Resources</h2>
+    <p style="margin-bottom:20px;">Based on your scores below 80%, here are the highest-priority free resources from the MBN learning roadmap.</p>
+    <div id="recommendations-list"></div>
+    <p id="email-status" class="email-status"></p>
+
+    <div class="divider"></div>
+    <button class="btn btn-secondary" onclick="restartAssessment()">Retake Assessment</button>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// QUESTION DATA
+// =========================================================
+const QUESTIONS = [
+  {
+    "id": 1,
+    "difficulty": "no_experience",
+    "skill_area": "Introduction to SEO",
+    "text": "What does SEO stand for?",
+    "options": [
+      "A) Search Engine Optimization",
+      "B) Social Engagement Operations",
+      "C) Site Evaluation Output",
+      "D) Search Experience Ordering"
+    ],
+    "correct": "A",
+    "explanation": "SEO stands for Search Engine Optimization \u2014 the practice of improving a website's visibility in organic (non-paid) search engine results."
+  },
+  {
+    "id": 2,
+    "difficulty": "no_experience",
+    "skill_area": "Introduction to SEO",
+    "text": "Which of the following best describes 'organic search results'?",
+    "options": [
+      "A) Paid advertisements at the top of search results",
+      "B) Listings that appear naturally based on relevance, not payment",
+      "C) Results filtered by user location only",
+      "D) Images and videos shown in search results"
+    ],
+    "correct": "B",
+    "explanation": "Organic results are unpaid listings that search engines show based on relevance and quality signals."
+  },
+  {
+    "id": 3,
+    "difficulty": "no_experience",
+    "skill_area": "Introduction to SEO",
+    "text": "What is the primary goal of a search engine like Google?",
+    "options": [
+      "A) To sell advertising space",
+      "B) To index every website on the internet",
+      "C) To deliver the most relevant and useful results to the searcher",
+      "D) To help websites rank higher"
+    ],
+    "correct": "C",
+    "explanation": "Google wants to surface the best answer to a query. For SEO, this means content must genuinely serve the searcher's need."
+  },
+  {
+    "id": 4,
+    "difficulty": "no_experience",
+    "skill_area": "Technical Optimization",
+    "text": "What does 'crawling' mean in the context of SEO?",
+    "options": [
+      "A) A Google penalty for slow websites",
+      "B) The process by which search engine bots discover and read web pages",
+      "C) A type of paid search ad",
+      "D) A method of tracking website visitors"
+    ],
+    "correct": "B",
+    "explanation": "Crawling is how Googlebot discovers pages by following links and reading page content."
+  },
+  {
+    "id": 5,
+    "difficulty": "no_experience",
+    "skill_area": "Keyword Research",
+    "text": "What is a 'keyword' in SEO?",
+    "options": [
+      "A) The password to access Google Search Console",
+      "B) A word or phrase that users type into a search engine",
+      "C) A meta tag required on every page",
+      "D) A Google Ads bidding unit"
+    ],
+    "correct": "B",
+    "explanation": "A keyword is the search term or phrase a user enters into a search engine. SEO involves targeting relevant keywords so your pages appear for those searches."
+  },
+  {
+    "id": 6,
+    "difficulty": "no_experience",
+    "skill_area": "Link Building",
+    "text": "What is a backlink?",
+    "options": [
+      "A) An internal link connecting two pages on the same website",
+      "B) A broken link that returns a 404 error",
+      "C) A link from another website pointing to your website",
+      "D) A link added to your sitemap"
+    ],
+    "correct": "C",
+    "explanation": "A backlink (inbound link) is a link from an external website to your site. Backlinks are a key ranking signal."
+  },
+  {
+    "id": 7,
+    "difficulty": "no_experience",
+    "skill_area": "Technical Optimization",
+    "text": "What does 'indexing' mean in SEO?",
+    "options": [
+      "A) Organizing your website's navigation menu",
+      "B) When a search engine adds a page to its database so it can appear in results",
+      "C) Uploading an XML sitemap to Google",
+      "D) Measuring page load speed"
+    ],
+    "correct": "B",
+    "explanation": "Indexing is when a search engine stores a crawled page in its database. A page must be indexed to appear in search results."
+  },
+  {
+    "id": 8,
+    "difficulty": "no_experience",
+    "skill_area": "Introduction to SEO",
+    "text": "Which of these is NOT a search engine?",
+    "options": [
+      "A) Google",
+      "B) Bing",
+      "C) DuckDuckGo",
+      "D) Reddit"
+    ],
+    "correct": "D",
+    "explanation": "Reddit is a social platform and community discussion site, not a search engine."
+  },
+  {
+    "id": 9,
+    "difficulty": "beginner",
+    "skill_area": "Keyword Research",
+    "text": "What is 'search volume' in keyword research?",
+    "options": [
+      "A) The number of websites competing for a keyword",
+      "B) How many times a keyword is searched per month on average",
+      "C) How loud a keyword is in terms of social media buzz",
+      "D) The number of words in a keyword phrase"
+    ],
+    "correct": "B",
+    "explanation": "Search volume is the average monthly search count for a keyword. Higher volume means more potential traffic but typically more competition."
+  },
+  {
+    "id": 10,
+    "difficulty": "beginner",
+    "skill_area": "Keyword Research",
+    "text": "What is a 'long-tail keyword'?",
+    "options": [
+      "A) A keyword that has been in use for a long time",
+      "B) A highly specific, longer keyword phrase with lower search volume and competition",
+      "C) A keyword with more than 10 words",
+      "D) A keyword targeting a specific geographic location"
+    ],
+    "correct": "B",
+    "explanation": "Long-tail keywords are more specific phrases (usually 3+ words) with lower volume but often higher conversion intent and lower competition."
+  },
+  {
+    "id": 11,
+    "difficulty": "beginner",
+    "skill_area": "Content Optimization",
+    "text": "Where should your primary keyword ideally appear on a page?",
+    "options": [
+      "A) Only in the footer",
+      "B) In the title tag, H1, and naturally throughout the body content",
+      "C) Repeated as many times as possible throughout the page",
+      "D) Only in the meta description"
+    ],
+    "correct": "B",
+    "explanation": "The title tag and H1 are the strongest on-page signals. Natural use in the body supports this. Keyword stuffing is a Google spam violation."
+  },
+  {
+    "id": 12,
+    "difficulty": "beginner",
+    "skill_area": "Technical Optimization",
+    "text": "What is a meta description?",
+    "options": [
+      "A) A hidden code tag that tells Google what your page is about",
+      "B) A short summary of a page that appears under the title in search results",
+      "C) The first paragraph of your page content",
+      "D) A type of structured data markup"
+    ],
+    "correct": "B",
+    "explanation": "The meta description provides a brief summary of a page often shown as the search result snippet. Google may rewrite it."
+  },
+  {
+    "id": 13,
+    "difficulty": "beginner",
+    "skill_area": "Technical Optimization",
+    "text": "What is the purpose of an XML sitemap?",
+    "options": [
+      "A) To display your site navigation to visitors",
+      "B) To show Google all the pages you want crawled and indexed",
+      "C) To protect your site from being crawled",
+      "D) To redirect old URLs to new ones"
+    ],
+    "correct": "B",
+    "explanation": "An XML sitemap lists your important URLs, helping search engines discover and prioritize crawling your content."
+  },
+  {
+    "id": 14,
+    "difficulty": "beginner",
+    "skill_area": "Technical Optimization",
+    "text": "What does a robots.txt file do?",
+    "options": [
+      "A) Automatically fixes broken links on your site",
+      "B) Tells search engine crawlers which pages or sections they should not crawl",
+      "C) Boosts your page speed score",
+      "D) Submits your sitemap to Google"
+    ],
+    "correct": "B",
+    "explanation": "The robots.txt file instructs search engine bots which parts of your site to avoid crawling. It does not prevent indexing if other sites link to those pages."
+  },
+  {
+    "id": 15,
+    "difficulty": "beginner",
+    "skill_area": "Link Building",
+    "text": "What is the difference between a dofollow and nofollow link?",
+    "options": [
+      "A) Dofollow links are internal; nofollow links are external",
+      "B) Dofollow links pass ranking authority to the destination; nofollow links signal to Google not to pass authority",
+      "C) Nofollow links are paid; dofollow links are earned",
+      "D) There is no meaningful SEO difference between them"
+    ],
+    "correct": "B",
+    "explanation": "Dofollow links pass link equity (PageRank). The rel='nofollow' attribute tells Google not to pass authority through the link. Google treats nofollow as a hint since 2019."
+  },
+  {
+    "id": 16,
+    "difficulty": "beginner",
+    "skill_area": "Introduction to SEO",
+    "text": "What is Google Search Console primarily used for?",
+    "options": [
+      "A) Running paid search ad campaigns",
+      "B) Monitoring organic search performance, indexing status, and crawl errors for your site",
+      "C) Tracking social media engagement",
+      "D) Analyzing competitor websites"
+    ],
+    "correct": "B",
+    "explanation": "Google Search Console (GSC) is a free Google tool showing how your site performs in search, including clicks, impressions, coverage issues, Core Web Vitals, and manual actions."
+  },
+  {
+    "id": 17,
+    "difficulty": "beginner",
+    "skill_area": "Keyword Research",
+    "text": "What does 'keyword difficulty' measure?",
+    "options": [
+      "A) How confusing a keyword phrase is to understand",
+      "B) An estimate of how hard it is to rank on page one for a given keyword",
+      "C) The cost-per-click for a keyword in Google Ads",
+      "D) The reading level required for content targeting that keyword"
+    ],
+    "correct": "B",
+    "explanation": "Keyword difficulty estimates how competitive it is to rank organically for a given keyword, based on the authority of pages currently ranking."
+  },
+  {
+    "id": 18,
+    "difficulty": "beginner",
+    "skill_area": "Content Optimization",
+    "text": "What is 'search intent' (also called user intent)?",
+    "options": [
+      "A) The number of times a user searches before clicking a result",
+      "B) The underlying goal or reason behind a user's search query",
+      "C) Whether a user is searching on mobile or desktop",
+      "D) The geographic location of the searcher"
+    ],
+    "correct": "B",
+    "explanation": "Search intent is what the user is trying to accomplish: informational (learn), navigational (find a site), transactional (buy), or commercial investigation (research before buying). Matching content to intent is critical."
+  },
+  {
+    "id": 19,
+    "difficulty": "intermediate",
+    "skill_area": "Technical Optimization",
+    "text": "What are Core Web Vitals, and which three metrics does Google currently use as ranking signals?",
+    "options": [
+      "A) Page speed, mobile-friendliness, and HTTPS \u2014 measured in Google Analytics",
+      "B) Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS) \u2014 measured via the Chrome User Experience Report",
+      "C) First Contentful Paint (FCP), Time to First Byte (TTFB), and Speed Index \u2014 measured by Lighthouse",
+      "D) Domain Authority, Page Authority, and Trust Flow \u2014 measured by third-party tools"
+    ],
+    "correct": "B",
+    "explanation": "Core Web Vitals are LCP (loading), INP (interactivity \u2014 replaced FID in March 2024), and CLS (visual stability). Google uses field data from Chrome UX Report, not lab data."
+  },
+  {
+    "id": 20,
+    "difficulty": "intermediate",
+    "skill_area": "Technical Optimization",
+    "text": "Your site has duplicate content across multiple URLs (e.g., example.com/page and example.com/page?sort=asc). What is the preferred technical solution?",
+    "options": [
+      "A) Delete all duplicate pages",
+      "B) Block all duplicate URLs in robots.txt",
+      "C) Implement a canonical tag (rel='canonical') pointing to the preferred URL",
+      "D) Redirect all variations to the homepage"
+    ],
+    "correct": "C",
+    "explanation": "The canonical tag tells Google which version is the 'master,' consolidating ranking signals to your preferred URL. Robots.txt blocking prevents crawling but doesn't consolidate link equity."
+  },
+  {
+    "id": 21,
+    "difficulty": "intermediate",
+    "skill_area": "Keyword Research",
+    "text": "What is 'keyword cannibalization' and why is it a problem?",
+    "options": [
+      "A) When you target too many keywords on one page, diluting its focus",
+      "B) When multiple pages on your site compete for the same keyword, splitting ranking signals and confusing Google about which page to rank",
+      "C) When a competitor outranks you by targeting your brand keywords",
+      "D) When a keyword loses search volume over time"
+    ],
+    "correct": "B",
+    "explanation": "Keyword cannibalization occurs when multiple pages target the same keyword, competing against each other, splitting link equity, and often resulting in neither page ranking as well as a consolidated page would."
+  },
+  {
+    "id": 22,
+    "difficulty": "intermediate",
+    "skill_area": "Technical Optimization",
+    "text": "What does 'crawl budget' mean and when does it matter most?",
+    "options": [
+      "A) The dollar amount Google charges websites to crawl their pages",
+      "B) The number of pages Googlebot will crawl on your site within a given timeframe \u2014 most critical for large sites with thousands of pages",
+      "C) The time limit per page that Google's crawler will wait before moving on",
+      "D) A setting in Google Search Console that controls how often Google crawls your site"
+    ],
+    "correct": "B",
+    "explanation": "Crawl budget is the number of pages Googlebot crawls in a given time period. It matters most for large sites (100K+ pages), sites with significant parameter-based duplicate URLs, or sites with many low-quality pages."
+  },
+  {
+    "id": 23,
+    "difficulty": "intermediate",
+    "skill_area": "Content Optimization",
+    "text": "What is a 'topic cluster' model?",
+    "options": [
+      "A) A group of keyword-stuffed pages targeting the same primary keyword",
+      "B) A content architecture where a comprehensive 'pillar' page covers a broad topic and links to 'cluster' pages covering subtopics, with cluster pages linking back to the pillar",
+      "C) A method of grouping all blog posts under one URL category",
+      "D) A paid content strategy using Google's topic targeting"
+    ],
+    "correct": "B",
+    "explanation": "The topic cluster model uses a pillar page as a hub for a broad subject, with cluster content diving deep into subtopics. Internal linking between them signals topical authority to Google."
+  },
+  {
+    "id": 24,
+    "difficulty": "intermediate",
+    "skill_area": "Link Building",
+    "text": "Under Google's spam policies, what constitutes a link scheme that violates guidelines?",
+    "options": [
+      "A) Earning editorial links by publishing original research",
+      "B) Any link from a site with lower domain authority than yours",
+      "C) Buying or selling links that pass PageRank, excessive link exchanges, or using automated programs to create links",
+      "D) Linking to external sites from your content"
+    ],
+    "correct": "C",
+    "explanation": "Google's spam policies prohibit buying/selling links that pass PageRank, large-scale article/guest posting with keyword-rich anchor text, automated link building, and excessive reciprocal linking. Violations can result in manual actions."
+  },
+  {
+    "id": 25,
+    "difficulty": "intermediate",
+    "skill_area": "Measuring SEO",
+    "text": "In Google Search Console's Performance report, what is the difference between 'impressions' and 'clicks'?",
+    "options": [
+      "A) Impressions count page views; clicks count unique visitors",
+      "B) Impressions count how many times your URL appeared in search results; clicks count how many times users clicked through to your site",
+      "C) Impressions measure paid ad views; clicks measure organic visits",
+      "D) They measure the same thing but for different date ranges"
+    ],
+    "correct": "B",
+    "explanation": "Impressions = times your URL appeared in search results. Clicks = times a user clicked your result. CTR = clicks divided by impressions."
+  },
+  {
+    "id": 26,
+    "difficulty": "intermediate",
+    "skill_area": "Technical Optimization",
+    "text": "What is structured data (schema markup) and what is its primary SEO benefit?",
+    "options": [
+      "A) A sitemap format that helps Google crawl your site faster",
+      "B) JSON-LD, Microdata, or RDFa code that helps search engines understand page content and can enable rich results in search results",
+      "C) A way to block certain page elements from being indexed",
+      "D) A Google Analytics tracking code that measures user behavior"
+    ],
+    "correct": "B",
+    "explanation": "Structured data uses schema.org vocabulary to mark up content semantically. This can trigger rich results (star ratings, FAQ dropdowns, recipe details) which improve CTR even without moving ranking position."
+  },
+  {
+    "id": 27,
+    "difficulty": "intermediate",
+    "skill_area": "Competition Analysis",
+    "text": "Competitor A has 500 links from 50 referring domains. Competitor B has 200 links from 180 referring domains. Which backlink profile is generally stronger?",
+    "options": [
+      "A) Competitor A \u2014 more total links always means more authority",
+      "B) Competitor B \u2014 unique referring domains is a stronger quality signal because it reflects endorsements from more independent sources",
+      "C) They are equal \u2014 total links and referring domains cancel each other out",
+      "D) Neither \u2014 backlinks no longer impact rankings"
+    ],
+    "correct": "B",
+    "explanation": "Referring domain diversity is a stronger quality indicator than raw link count. Multiple links from one domain are devalued after the first; breadth of independent endorsements matters more."
+  },
+  {
+    "id": 28,
+    "difficulty": "intermediate",
+    "skill_area": "Reporting SEO",
+    "text": "A client's organic traffic dropped 35% the same week Google announced a Core Algorithm Update. What should your first investigative step be?",
+    "options": [
+      "A) Immediately submit a reconsideration request to Google",
+      "B) Compare pre/post ranking changes in GSC and rank tracking tools, segment by page type, and assess if the drop aligns with E-E-A-T quality patterns or a specific content category",
+      "C) Disavow all backlinks acquired in the last 6 months",
+      "D) Switch from Google Analytics to a different analytics platform"
+    ],
+    "correct": "B",
+    "explanation": "Core updates are broad quality updates with no specific fix. The right first step is diagnosis: segment traffic to identify which pages/queries dropped and look for E-E-A-T or content quality patterns."
+  },
+  {
+    "id": 29,
+    "difficulty": "advanced",
+    "skill_area": "Technical Optimization",
+    "text": "Log file analysis shows Googlebot spending the majority of crawl budget on parameter-based URLs (?sort=, ?filter=, ?page=) generating no unique content. What is the most complete remediation strategy?",
+    "options": [
+      "A) Block all parameterized URLs in robots.txt",
+      "B) Add noindex tags to all parameter pages",
+      "C) Implement a combination of canonical tags pointing parameter URLs to the base page, robots.txt blocking for highest-volume parameter patterns, GSC URL Parameters configuration, and an internal link audit to ensure bots aren't funneled to these URLs through navigation",
+      "D) Submit only clean URLs in the XML sitemap and wait"
+    ],
+    "correct": "C",
+    "explanation": "Single-tactic fixes often have unintended consequences. The layered approach addresses crawl waste at the bot-access level (robots.txt), signals preferred content (canonical), configures parameter behavior (GSC), and fixes the internal navigation creating the crawl paths."
+  },
+  {
+    "id": 30,
+    "difficulty": "advanced",
+    "skill_area": "JavaScript SEO",
+    "text": "Why does JavaScript-rendered content present unique SEO challenges, and what is Googlebot's documented approach?",
+    "options": [
+      "A) Google cannot crawl JavaScript at all \u2014 all JS-rendered content is invisible to search engines",
+      "B) Googlebot crawls JavaScript but renders it in a second wave after initial crawling, which can delay indexing of JS-dependent content by days or weeks",
+      "C) JavaScript content ranks higher because it signals a more advanced website",
+      "D) JavaScript is only an issue for mobile SEO, not desktop"
+    ],
+    "correct": "B",
+    "explanation": "Googlebot uses a two-wave rendering process: HTML crawl first, then JS rendering queued separately. This delay means JS-only content may not be indexed promptly. Server-side rendering (SSR) is recommended for critical content and internal links."
+  },
+  {
+    "id": 31,
+    "difficulty": "advanced",
+    "skill_area": "International SEO",
+    "text": "A website is expanding to serve users in UK (en-GB) and Australia (en-AU) alongside US (en-US). What is the correct hreflang implementation?",
+    "options": [
+      "A) Use geolocation to serve different content \u2014 no hreflang needed",
+      "B) Use hreflang tags (e.g., hreflang='en-GB', hreflang='en-AU') in the <head> of each corresponding page, with each version including self-referencing and all alternate hreflang tags \u2014 solving Google serving the wrong regional version",
+      "C) Add country-specific keywords to meta tags and let Google automatically serve the right version",
+      "D) Create subdomains \u2014 hreflang is only needed for different languages, not regional variants"
+    ],
+    "correct": "B",
+    "explanation": "Hreflang tells Google which page version to serve to which locale. Each page must have a self-referencing hreflang plus tags for all other variants. Incomplete implementation causes wrong regional content to appear, or Google may treat pages as duplicates."
+  },
+  {
+    "id": 32,
+    "difficulty": "advanced",
+    "skill_area": "SEO Forecasting",
+    "text": "A stakeholder asks you to forecast revenue impact of moving a keyword set from average position 8 to position 3. What is the correct methodology?",
+    "options": [
+      "A) Estimate based on competitor traffic \u2014 if they rank #3 and get X visitors, you will too",
+      "B) Use GSC impression data \u00d7 CTR differential between position 8 and 3 (using industry CTR curves) \u00d7 site conversion rate \u00d7 average order value, with a confidence range based on keyword difficulty and current page quality",
+      "C) Multiply current traffic by 2x since moving from position 8 to 3 roughly doubles clicks",
+      "D) Only forecast after the ranking change \u2014 you can't model SEO impact in advance"
+    ],
+    "correct": "B",
+    "explanation": "A defensible SEO forecast chains: impressions (GSC) \u00d7 CTR lift (position 8 ~2-3%; position 3 ~10-12%) \u00d7 conversion rate \u00d7 AOV. A confidence range accounts for uncertainty in achieving the ranking target."
+  },
+  {
+    "id": 33,
+    "difficulty": "advanced",
+    "skill_area": "E-commerce SEO",
+    "text": "An e-commerce site with 50,000 product pages has significant faceted navigation (e.g., /shoes?color=red&size=9&brand=nike). What are the primary SEO risks and how do you address them?",
+    "options": [
+      "A) Faceted navigation only affects mobile SEO \u2014 no action needed for desktop",
+      "B) Primary risks: crawl budget waste on near-infinite URL combinations, duplicate content, and cannibalization. Mitigation: canonical tags on facet URLs pointing to the base category, robots.txt blocking low-value parameter combinations, noindex on facets that don't merit standalone ranking, and indexing only high-value facet combinations with unique content",
+      "C) Block all faceted URLs in robots.txt to prevent any crawling",
+      "D) Add unique content to every facet page \u2014 Google will rank each one individually"
+    ],
+    "correct": "B",
+    "explanation": "Faceted navigation is one of the most complex technical SEO challenges at scale. The answer isn't binary \u2014 it requires a strategic framework: block parameter junk, canonicalize thin facets to base pages, and selectively index high-value facet combinations with real search demand."
+  },
+  {
+    "id": 34,
+    "difficulty": "advanced",
+    "skill_area": "SEO Process Management",
+    "text": "You're leading SEO for a company undergoing a full website redesign with platform migration from Drupal to Webflow. What is the single most critical SEO task before launch?",
+    "options": [
+      "A) Rewrite all meta titles and descriptions on the new site",
+      "B) Build and QA a comprehensive URL redirect map (301s) from every old URL to the most relevant new URL, verified against crawl data, GSC coverage, and organic traffic reports \u2014 with a crawl test of staging before launch",
+      "C) Submit the new XML sitemap to Google Search Console on launch day",
+      "D) Disavow all backlinks before migration to start fresh"
+    ],
+    "correct": "B",
+    "explanation": "The redirect map is the most critical pre-launch task. Missing redirects mean losing accumulated link equity and rankings of every unmapped URL. The map must be comprehensive (every URL with traffic, backlinks, or indexing), accurate (no redirect chains), and tested in staging."
+  },
+  {
+    "id": 35,
+    "difficulty": "advanced",
+    "skill_area": "E-E-A-T",
+    "text": "What does E-E-A-T stand for and why did Google add the second 'E' in December 2022?",
+    "options": [
+      "A) Expertise, Efficiency, Authority, Trust \u2014 the second E covers website efficiency metrics",
+      "B) Experience, Expertise, Authoritativeness, Trustworthiness \u2014 Google added 'Experience' to account for first-hand lived experience as a quality signal, particularly for YMYL topics",
+      "C) Engagement, Expertise, Authority, Trustworthiness \u2014 the second E covers user engagement metrics",
+      "D) E-E-A-T is a ranking algorithm, not a content quality framework"
+    ],
+    "correct": "B",
+    "explanation": "Google's Quality Rater Guidelines use E-E-A-T as a content quality framework. 'Experience' (2022) recognized that demonstrable first-hand experience \u2014 a reviewer who used the product, a writer who visited the destination \u2014 is a meaningful quality signal separate from formal expertise credentials."
+  },
+  {
+    "id": 36,
+    "difficulty": "expert",
+    "skill_area": "Python for SEO",
+    "text": "You need to identify internal linking opportunities across a 10,000-page site by matching underlinked pages to content that mentions related topics. Which approach is most scalable?",
+    "options": [
+      "A) Manually review every page in Google Search Console",
+      "B) Use Python with a Screaming Frog crawl export + NLP (spaCy or TF-IDF vectorization) to identify semantic similarity between page content and anchor text opportunities, then output a prioritized link opportunity matrix",
+      "C) Use Ahrefs' internal link report and manually add links",
+      "D) Submit all pages to GSC's URL Inspection tool to identify internal link gaps"
+    ],
+    "correct": "B",
+    "explanation": "At 10K+ pages, manual processes don't scale. Python + NLP vectorization can systematically identify where page A discusses topics covered by page B but doesn't link to it. TF-IDF or sentence embeddings score semantic similarity, filtered by page authority to prioritize high-impact opportunities."
+  },
+  {
+    "id": 37,
+    "difficulty": "expert",
+    "skill_area": "Logfile Analysis for SEO",
+    "text": "Log file analysis shows Googlebot crawling your top 200 product pages at high frequency but rarely touching 8,000 lower-tier pages \u2014 even after those pages were updated. What does this indicate and how do you address it?",
+    "options": [
+      "A) Google is penalizing your lower-tier pages \u2014 submit a reconsideration request",
+      "B) This is expected behavior \u2014 Google only crawls popular pages",
+      "C) This indicates Google has assigned low PageRank to lower-tier pages, likely due to poor internal link structure or shallow content. Diagnose by auditing internal link depth (pages > 3 clicks from homepage) and crawl depth in Screaming Frog. Remediate by flattening site architecture, adding contextual internal links from high-authority pages, and improving content quality to increase crawl demand.",
+      "D) Add all 8,000 pages to an XML sitemap and request indexing via GSC"
+    ],
+    "correct": "C",
+    "explanation": "Crawl frequency correlates with perceived importance (PageRank, authority). Pages deeply buried in architecture, thinly linked, or low-quality receive fewer crawls. Sitemap submission is a discovery tool, not an authority booster \u2014 the fix is internal link architecture and content quality."
+  },
+  {
+    "id": 38,
+    "difficulty": "expert",
+    "skill_area": "Enterprise SEO",
+    "text": "You're SEO Director at an enterprise company. Engineering has a 6-month backlog and SEO tickets take 3+ months to implement. Which strategy is most effective for reducing implementation lag?",
+    "options": [
+      "A) Escalate every SEO ticket to the CTO as a business emergency",
+      "B) Build revenue-per-ranking-position models to attach dollar values to specific fixes, establish an SEO SLA with product/engineering, create a lightweight SEO review step in sprint planning, and identify which fixes can be deployed via CMS, tag manager, or edge SEO to bypass the engineering queue entirely",
+      "C) Hire a separate dev team that only works on SEO tasks",
+      "D) Lower your SEO expectations to match engineering capacity"
+    ],
+    "correct": "B",
+    "explanation": "Enterprise SEO success is an organizational problem as much as a technical one. The most effective directors monetize the backlog (making cost of delay visible), establish process integration (sprint review inclusion), and find alternative deployment paths (edge SEO, GTM, CMS fields) that reduce engineering dependency."
+  },
+  {
+    "id": 39,
+    "difficulty": "expert",
+    "skill_area": "SEO Testing",
+    "text": "You want to run a statistically valid SEO test to determine if adding FAQ schema to category pages improves CTR. How do you design the test properly?",
+    "options": [
+      "A) Add schema to all pages at once and compare traffic before and after",
+      "B) Split category pages into treatment (schema added) and control (no schema) groups, matched on traffic volume, topical similarity, and current CTR. Run for minimum 2-4 weeks or until statistical significance, controlling for seasonality. Measure CTR and impressions delta between groups using GSC data.",
+      "C) Add schema to your 10 highest-traffic pages and see if traffic increases",
+      "D) Ask Google's Search Liaison if schema will improve CTR before testing"
+    ],
+    "correct": "B",
+    "explanation": "A valid SEO test requires a matched control group (not a before/after that conflates seasonality), sufficient sample size and duration for statistical significance, and metrics that match what you're testing. GSC Performance report with filtered page sets is the primary data source."
+  },
+  {
+    "id": 40,
+    "difficulty": "expert",
+    "skill_area": "GEO / AI Search",
+    "text": "As AI-powered search experiences (Google AI Overviews, ChatGPT Search, Perplexity) increasingly answer queries without requiring a click, what strategic shifts should an SEO program make?",
+    "options": [
+      "A) Focus exclusively on ranking #1 in traditional blue-link results \u2014 AI search doesn't affect most businesses yet",
+      "B) Optimize for citation by AI models: build topical authority depth (comprehensive content clusters), use structured data to improve AI parsing, build brand mentions across authoritative third-party sources, and directly answer specific questions AI models are likely to cite. Measure AI referral traffic and citation frequency alongside traditional organic metrics.",
+      "C) Pivot the entire SEO budget to paid search since organic is dying",
+      "D) Block AI crawlers in robots.txt to force users to visit your site directly"
+    ],
+    "correct": "B",
+    "explanation": "GEO (Generative Engine Optimization) requires a parallel strategy to traditional SEO. AI models favor authoritative sources with strong E-E-A-T signals, structured and clearly organized content, strong entity association in external references, and content that directly answers specific queries."
+  }
+];
+
+// =========================================================
+// SCORING CONFIG
+// =========================================================
+const LEVELS = [
+  { slug:'no_experience', label:'No Experience',  min:0,  max:49.99, desc:'No foundational SEO knowledge detected. This person needs to start from scratch with SEO basics — how search engines work, what keywords are, and the role of content and links.' },
+  { slug:'beginner',      label:'Beginner',        min:50, max:64.99, desc:'Solid grasp of SEO fundamentals. Can understand and apply core concepts with guidance. Ready for structured training across keyword research, on-page basics, and GSC.' },
+  { slug:'intermediate',  label:'Intermediate',    min:65, max:79.99, desc:'Can execute core SEO tasks independently. Has gaps in advanced strategy, technical depth, or analytics. Focus training on technical SEO, content architecture, and performance reporting.' },
+  { slug:'advanced',      label:'Advanced',        min:80, max:89.99, desc:'Strong strategic and technical SEO ability. Ready for senior practitioner work including audits, forecasting, and cross-functional program management. Deepen expertise in automation and enterprise scale.' },
+  { slug:'expert',        label:'Expert',          min:90, max:100,   desc:'Comprehensive mastery across all SEO disciplines. Understands enterprise-scale challenges, automation workflows, and the emerging GEO/AI search landscape.' }
+];
+
+// =========================================================
+// STATE
+// =========================================================
+let state = {
+  candidateName: '',
+  candidateEmail: '',
+  currentIndex: 0,
+  answered: {}, // questionId -> { selected, correct }
+  skipped: new Set(),
+  startTime: null,
+  timerInterval: null,
+  elapsed: 0
+};
+
+// =========================================================
+// INIT
+// =========================================================
+function startAssessment() {
+  const name = document.getElementById('name-input').value.trim();
+  if (!name) { alert('Please enter your name to begin.'); return; }
+  state.candidateName = name;
+  state.candidateEmail = document.getElementById('email-input').value.trim();
+  state.startTime = Date.now();
+  state.timerInterval = setInterval(updateTimer, 1000);
+  showScreen('question');
+  renderQuestion();
+}
+
+function updateTimer() {
+  state.elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+  const m = Math.floor(state.elapsed / 60);
+  const s = state.elapsed % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  el.className = 'timer' + (state.elapsed > 3600 ? ' warning' : '');
+}
+
+// =========================================================
+// QUESTION RENDERING
+// =========================================================
+function renderQuestion() {
+  const q = QUESTIONS[state.currentIndex];
+  const answered = state.answered[q.id];
+  const total = QUESTIONS.length;
+
+  // Progress
+  document.getElementById('progress-fill').style.width = `${(state.currentIndex / total) * 100}%`;
+  document.getElementById('progress-text').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+
+  // Badge
+  const badge = document.getElementById('level-badge');
+  badge.className = `level-badge badge-${q.difficulty}`;
+  const levelLabel = LEVELS.find(l => l.slug === q.difficulty)?.label || q.difficulty;
+  badge.textContent = levelLabel;
+
+  document.getElementById('skill-tag').textContent = `Skill area: ${q.skill_area}`;
+  document.getElementById('question-text').textContent = q.text;
+
+  // Options
+  const optList = document.getElementById('options-list');
+  optList.innerHTML = '';
+  q.options.forEach(opt => {
+    const key = opt[0];
+    const text = opt.slice(3);
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    if (answered) {
+      btn.disabled = true;
+      if (key === q.correct) btn.classList.add('correct');
+      if (answered.selected === key && key !== q.correct) btn.classList.add('wrong');
+      if (answered.selected === key) btn.classList.add('selected');
+    }
+    btn.textContent = `${key})  ${text}`;
+    btn.onclick = () => selectOption(key);
+    li.appendChild(btn);
+    optList.appendChild(li);
+  });
+
+  // Explanation
+  const expEl = document.getElementById('explanation');
+  if (answered) {
+    expEl.textContent = q.explanation;
+    expEl.classList.add('show');
+  } else {
+    expEl.textContent = '';
+    expEl.classList.remove('show');
+  }
+
+  // Skip info
+  const skipped = state.skipped.size;
+  document.getElementById('skip-info').textContent = skipped > 0 ? `${skipped} skipped` : '';
+
+  // Buttons
+  document.getElementById('skip-btn').disabled = !!answered;
+  document.getElementById('next-btn').disabled = !answered;
+  document.getElementById('next-btn').textContent = state.currentIndex === total - 1 ? 'See Results' : 'Next';
+}
+
+function selectOption(key) {
+  const q = QUESTIONS[state.currentIndex];
+  if (state.answered[q.id]) return;
+
+  const isCorrect = key === q.correct;
+  state.answered[q.id] = { selected: key, correct: isCorrect };
+
+  // Style buttons
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.disabled = true;
+    const btnKey = btn.textContent[0];
+    if (btnKey === q.correct) btn.classList.add('correct');
+    if (btnKey === key && !isCorrect) btn.classList.add('wrong');
+    if (btnKey === key) btn.classList.add('selected');
+  });
+
+  // Show explanation
+  const expEl = document.getElementById('explanation');
+  expEl.textContent = q.explanation;
+  expEl.classList.add('show');
+
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('skip-btn').disabled = true;
+}
+
+function skipQuestion() {
+  const q = QUESTIONS[state.currentIndex];
+  state.skipped.add(q.id);
+  state.answered[q.id] = { selected: null, correct: false };
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (state.currentIndex < QUESTIONS.length - 1) {
+    state.currentIndex++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  } else {
+    clearInterval(state.timerInterval);
+    showResults();
+  }
+}
+
+// =========================================================
+// RESULTS
+// =========================================================
+function showResults() {
+  showScreen('results');
+
+  const total = QUESTIONS.length;
+  const correct = Object.values(state.answered).filter(a => a.correct).length;
+  const pct = Math.round((correct / total) * 100);
+  const level = LEVELS.find(l => pct >= l.min && pct <= l.max) || LEVELS[0];
+
+  document.getElementById('result-name-label').textContent = `Results for: ${state.candidateName}`;
+  document.getElementById('result-score').textContent = `${pct}%`;
+  document.getElementById('result-score-label').textContent = `${correct} of ${total} correct`;
+  document.getElementById('result-level').textContent = `Skill Level: ${level.label}`;
+  document.getElementById('result-desc').textContent = level.desc;
+
+  // Skill area breakdown
+  const byArea = {};
+  QUESTIONS.forEach(q => {
+    if (!byArea[q.skill_area]) byArea[q.skill_area] = { correct: 0, total: 0 };
+    byArea[q.skill_area].total++;
+    if (state.answered[q.id]?.correct) byArea[q.skill_area].correct++;
+  });
+
+  const tbody = document.getElementById('breakdown-body');
+  tbody.innerHTML = '';
+  Object.entries(byArea).sort((a,b) => {
+    const pa = a[1].correct / a[1].total;
+    const pb = b[1].correct / b[1].total;
+    return pa - pb;
+  }).forEach(([area, data]) => {
+    const areaPct = Math.round((data.correct / data.total) * 100);
+    const cls = areaPct >= 80 ? 'pct-high' : areaPct >= 60 ? 'pct-mid' : 'pct-low';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${area}</td><td>${data.correct}/${data.total}</td><td class="pct-cell ${cls}">${areaPct}%</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Answer review
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const ans = state.answered[q.id];
+    const div = document.createElement('div');
+    div.style.cssText = 'padding:14px 0; border-bottom:1px solid var(--border);';
+    const selectedOpt = q.options.find(o => o[0] === ans?.selected);
+    const correctOpt = q.options.find(o => o[0] === q.correct);
+    const icon = ans?.correct ? '✓' : '✗';
+    const iconColor = ans?.correct ? 'var(--correct)' : 'var(--wrong)';
+    div.innerHTML = `
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;">
+        <span style="font-weight:700;color:${iconColor};flex-shrink:0;">${icon}</span>
+        <span style="font-size:14px;font-weight:600;color:var(--charcoal);">Q${i+1}: ${q.text}</span>
+      </div>
+      ${!ans?.correct ? `<div style="font-size:13px;color:var(--wrong);margin-left:22px;margin-bottom:3px;">Your answer: ${selectedOpt ? selectedOpt.slice(3) : 'Skipped'}</div>` : ''}
+      <div style="font-size:13px;color:var(--correct);margin-left:22px;margin-bottom:6px;">Correct: ${correctOpt ? correctOpt.slice(3) : ''}</div>
+      <div style="font-size:13px;color:var(--gray);margin-left:22px;">${q.explanation}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+
+  buildRecommendations(byArea);
+  sendResultsEmail(state.candidateName, state.candidateEmail, pct, correct, total, level.label, byArea, state.elapsed);
+
+  window.scrollTo(0, 0);
+}
+
+function restartAssessment() {
+  state = { candidateName:'', candidateEmail:'', currentIndex:0, answered:{}, skipped:new Set(), startTime:null, timerInterval:null, elapsed:0 };
+  document.getElementById('name-input').value = '';
+  document.getElementById('email-input').value = '';
+  showScreen('intro');
+}
+
+// =========================================================
+// TRAINING RESOURCES (mapped from MBN learning roadmap)
+// =========================================================
+const TRAINING_RESOURCES = {
+  'Introduction to SEO': [
+    { name: "Search Engine Optimization (SEO) Starter Guide", author: "Google", type: "Guide" },
+    { name: "The Beginner's Guide to SEO", author: "Moz", type: "Guide" },
+    { name: "SEO Basics: Beginner's Guide to SEO Success", author: "Ahrefs", type: "Guide" },
+    { name: "SEO Fundamentals Course with Greg Gifford", author: "SEMrush", type: "Course" }
+  ],
+  'Keyword Research': [
+    { name: "The SEO Keyword Research Master Guide", author: "Moz", type: "Guide" },
+    { name: "How to Do Keyword Research for SEO", author: "Ahrefs", type: "Guide" },
+    { name: "Keyword Research: The Definitive Guide", author: "Backlinko", type: "Guide" },
+    { name: "Keyword Research Course with Greg Gifford", author: "SEMrush", type: "Course" }
+  ],
+  'Competition Analysis': [
+    { name: "The Guide to SEO Competitor Analysis", author: "Moz", type: "Guide" },
+    { name: "How to Do an SEO Competitor Analysis", author: "Ahrefs", type: "Guide" },
+    { name: "How to Do an SEO Competitive Analysis", author: "SEMrush", type: "Guide" }
+  ],
+  'Content Optimization': [
+    { name: "SEO Copywriting: The Definitive Guide", author: "Backlinko", type: "Guide" },
+    { name: "How to Create Perfectly Optimized Content: 16 Essential Elements", author: "Search Engine Journal", type: "Guide" },
+    { name: "Role of Content Course with Eric Enge", author: "SEMrush", type: "Course" },
+    { name: "Content Marketing Fundamentals Course with Ashley Segura", author: "SEMrush", type: "Course" }
+  ],
+  'Technical Optimization': [
+    { name: "The Beginner's Guide to Technical SEO", author: "Ahrefs", type: "Guide" },
+    { name: "Overview of crawling and indexing topics", author: "Google", type: "Guide" },
+    { name: "Technical SEO course with Bastian Grimm", author: "SEMrush", type: "Course" },
+    { name: "Technical SEO Guides Hub", author: "ContentKing", type: "Guide" }
+  ],
+  'Link Building': [
+    { name: "The Beginner's Guide to Link Building", author: "Moz", type: "Guide" },
+    { name: "Link Building for SEO: The Definitive Guide", author: "Backlinko", type: "Guide" },
+    { name: "Backlink Management Course with Greg Gifford", author: "SEMrush", type: "Course" }
+  ],
+  'Measuring SEO': [
+    { name: "Measuring & Tracking SEO Success", author: "Moz", type: "Guide" },
+    { name: "How to Use Google Analytics to Improve SEO Performance", author: "Ahrefs", type: "Guide" },
+    { name: "15 Critical SEO Metrics You Need To Track", author: "AgencyAnalytics", type: "Guide" }
+  ],
+  'Reporting SEO': [
+    { name: "The Mini Guide to SEO Reporting", author: "Moz", type: "Guide" },
+    { name: "The Anatomy of the Perfect SEO Report", author: "SEMrush", type: "Guide" },
+    { name: "Steal Our SEO Report Template", author: "Ahrefs", type: "Template" }
+  ],
+  'SEO Process Management': [
+    { name: "Thriving as an SEO Specialist: Frameworks & Tips to Manage Complex SEO Processes", author: "Aleyda Solis", type: "Presentation" },
+    { name: "What Makes your SEO Fail (and how to fix it)", author: "Aleyda Solis", type: "Presentation" },
+    { name: "Tips for effective SEO Project Management", author: "Sam Mangialavori", type: "Guide" }
+  ],
+  'JavaScript SEO': [
+    { name: "Understand the JavaScript SEO basics", author: "Google", type: "Guide" },
+    { name: "JavaScript SEO: What You Need to Know", author: "Ahrefs", type: "Guide" },
+    { name: "The Ultimate Guide to JavaScript SEO", author: "Onely", type: "Guide" }
+  ],
+  'International SEO': [
+    { name: "The Beginner's Guide to Technical SEO", author: "Ahrefs", type: "Guide" },
+    { name: "Technical SEO Guides Hub", author: "ContentKing", type: "Guide" }
+  ],
+  'SEO Forecasting': [
+    { name: "SEO Forecasting in Google Sheets", author: "Moz / Tom Capper", type: "Guide" },
+    { name: "How to Use Data Forecasting for SEO", author: "Ahrefs", type: "Guide" },
+    { name: "A Quick Guide to SEO Forecasting + A Free Template", author: "Morphio", type: "Guide" }
+  ],
+  'E-commerce SEO': [
+    { name: "Shopify SEO: The Guide to Optimizing Shopify", author: "Moz", type: "Guide" },
+    { name: "SEO-Friendly Pagination: A Complete Best Practices Guide", author: "Search Engine Journal", type: "Guide" },
+    { name: "Technical SEO Audit (165+ Steps And Free Audit Template)", author: "Olga Zarzeczna", type: "Guide" }
+  ],
+  'E-E-A-T': [
+    { name: "E-A-T and SEO for Google: Everything you need to know", author: "Marie Haynes", type: "Guide" },
+    { name: "What is E‑A-T? Why It's Important for SEO", author: "Ahrefs", type: "Guide" },
+    { name: "Google's E-A-T / Content Quality Questions", author: "Google", type: "Checklist" }
+  ],
+  'Logfile Analysis for SEO': [
+    { name: "Logfile Analysis for SEO (Google Data Studio template included)", author: "Suganthan Mohanadasan", type: "Guide" },
+    { name: "The ultimate guide to log file analysis for SEO", author: "Builtvisible", type: "Guide" },
+    { name: "22 Ways To Analyse Logs Using The Log File Analyser", author: "Screaming Frog", type: "Guide" }
+  ],
+  'Enterprise SEO': [
+    { name: "Building an SEO Team", author: "Backlinko", type: "Guide" },
+    { name: "How to Structure your SEO Team", author: "John E Lincoln", type: "Guide" },
+    { name: "Breaking Silos: How to Enable SEO Across Your Organization", author: "Search Engine Journal", type: "Guide" }
+  ],
+  'Python for SEO': [
+    { name: "The Beginner's Guide to Technical SEO", author: "Ahrefs", type: "Guide" },
+    { name: "Technical SEO Library", author: "Deepcrawl", type: "Guide" }
+  ],
+  'SEO Testing': [
+    { name: "A 16-Step SEO Audit Process To Boost Your Google Rankings", author: "Ahrefs", type: "Guide" },
+    { name: "How to Develop Actionable and Impactful SEO Audits", author: "Aleyda Solis", type: "Guide" }
+  ],
+  'GEO / AI Search': [
+    { name: "SEO Fundamentals Course with Greg Gifford", author: "SEMrush", type: "Course" },
+    { name: "What is E‑A-T? Why It's Important for SEO", author: "Ahrefs", type: "Guide" },
+    { name: "SEO Mythbusting", author: "Martin Splitt / Google", type: "Video" }
+  ]
+};
+
+function buildRecommendations(byArea) {
+  const container = document.getElementById('recommendations-list');
+  container.innerHTML = '';
+
+  const weakAreas = Object.entries(byArea)
+    .filter(([, data]) => (data.correct / data.total) < 0.8)
+    .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total));
+
+  if (weakAreas.length === 0) {
+    container.innerHTML = '<p style="color:var(--correct);font-weight:600;">No gaps detected — you scored 80%+ across all skill areas. Nice work!</p>';
+    return;
+  }
+
+  weakAreas.forEach(([area, data]) => {
+    const pct = Math.round((data.correct / data.total) * 100);
+    const resources = TRAINING_RESOURCES[area] || TRAINING_RESOURCES['Technical Optimization'];
+    const badgeClass = pct < 50 ? 'low' : 'mid';
+
+    const div = document.createElement('div');
+    div.className = 'rec-area';
+    div.innerHTML = `
+      <div class="rec-area-header">
+        <span class="rec-area-name">${area}</span>
+        <span class="rec-score-badge ${badgeClass}">${pct}% — needs work</span>
+      </div>
+      ${resources.map(r => `
+        <div class="rec-resource">
+          <span class="rec-type">${r.type}</span>
+          <div>
+            <div>${r.name}</div>
+            <div class="rec-author">${r.author}</div>
+          </div>
+        </div>
+      `).join('')}
+    `;
+    container.appendChild(div);
+  });
+}
+
+// =========================================================
+// EMAIL RESULTS
+// =========================================================
+async function sendResultsEmail(name, email, pct, correct, total, level, byArea, elapsed) {
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  const timeStr = `${m}m ${s}s`;
+
+  const breakdownText = Object.entries(byArea).map(([area, data]) => {
+    const areaPct = Math.round((data.correct / data.total) * 100);
+    return `${area}: ${data.correct}/${data.total} (${areaPct}%)`;
+  }).join('\n');
+
+  const weakAreas = Object.entries(byArea)
+    .filter(([, d]) => (d.correct / d.total) < 0.8)
+    .map(([area]) => area)
+    .join(', ') || 'None — strong across all areas';
+
+  try {
+    await emailjs.send('YOUR_EMAILJS_SERVICE_ID', 'YOUR_EMAILJS_TEMPLATE_ID', {
+      to_email: 'donna.donahue@mybizniche.com',
+      candidate_name: name,
+      candidate_email: email || 'Not provided',
+      score_pct: pct + '%',
+      score_fraction: `${correct} of ${total}`,
+      skill_level: level,
+      time_taken: timeStr,
+      breakdown: breakdownText,
+      weak_areas: weakAreas,
+      date_taken: new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' })
+    });
+    document.getElementById('email-status').textContent = '✓ Results emailed to donna.donahue@mybizniche.com';
+    document.getElementById('email-status').className = 'email-status sent';
+  } catch (err) {
+    document.getElementById('email-status').textContent = 'Email not sent — EmailJS credentials not yet configured.';
+    document.getElementById('email-status').className = 'email-status failed';
+  }
+}
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(`screen-${name}`).classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Results — MBN SEO Assessment</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+    header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+    header h1 { font-size: 1.6rem; }
+    header p { font-size: 0.9rem; opacity: 0.75; margin-top: 0.3rem; }
+    main {
+      max-width: 600px;
+      margin: 2.5rem auto;
+      padding: 0 1rem 4rem;
+    }
+    .result-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .score-ring {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #4f46e5;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .score-ring .num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+    .score-ring .denom { font-size: 0.9rem; opacity: 0.8; }
+    .result-card h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .result-card .name { font-size: 1rem; color: #555; margin-bottom: 1.5rem; }
+    .band {
+      display: inline-block;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .band.green { background: #d1fae5; color: #065f46; }
+    .band.yellow { background: #fef3c7; color: #92400e; }
+    .band.red { background: #fee2e2; color: #991b1b; }
+    .message { font-size: 0.95rem; line-height: 1.6; color: #444; margin-bottom: 2rem; }
+    .retake-btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .retake-btn:hover { background: #3730a3; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MBN SEO Skills Assessment</h1>
+    <p>My Biz Niche — General SEO Knowledge Skills Assessment</p>
+  </header>
+  <main>
+    <div class="result-card">
+      <div class="score-ring">
+        <span class="num" id="score-num">—</span>
+        <span class="denom" id="score-denom">/ 10</span>
+      </div>
+      <h2>Assessment Complete</h2>
+      <p class="name" id="result-name"></p>
+      <span class="band" id="result-band"></span>
+      <p class="message" id="result-message"></p>
+      <a href="index.html" class="retake-btn">Retake Assessment</a>
+    </div>
+  </main>
+
+  <script>
+    const raw = sessionStorage.getItem('mbn_result');
+    if (!raw) {
+      window.location.href = 'index.html';
+    } else {
+      const { name, score, total } = JSON.parse(raw);
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById('score-num').textContent = score;
+      document.getElementById('score-denom').textContent = `/ ${total}`;
+      document.getElementById('result-name').textContent = name;
+
+      const bandEl = document.getElementById('result-band');
+      const msgEl = document.getElementById('result-message');
+
+      if (pct >= 80) {
+        bandEl.textContent = 'Strong Foundation';
+        bandEl.className = 'band green';
+        msgEl.textContent = `Great work, ${name.split(' ')[0]}! You have a solid grasp of SEO fundamentals. We'll dive deeper into advanced strategy and execution in onboarding.`;
+      } else if (pct >= 50) {
+        bandEl.textContent = 'Developing Knowledge';
+        bandEl.className = 'band yellow';
+        msgEl.textContent = `Good effort, ${name.split(' ')[0]}! You've got a working base — our onboarding materials will help fill the gaps and sharpen your execution.`;
+      } else {
+        bandEl.textContent = 'Beginner Level';
+        bandEl.className = 'band red';
+        msgEl.textContent = `Thanks for completing the assessment, ${name.split(' ')[0]}! Everyone starts somewhere. Our onboarding covers SEO from the ground up — you'll be up to speed quickly.`;
+      }
+    }
+  </script>
+</body>
+</html>
